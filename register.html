@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — ФинГрам</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="custom-cursor"></div>
+    
+    <header class="header">
+        <div class="header__container">
+            <a href="index.html" class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" fill="url(#grad)" stroke="#4ade80" stroke-width="1.5"/>
+                    <path d="M14 20L19 25L27 16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#2E8B57"/>
+                            <stop offset="100%" stop-color="#1E6B3F"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo__text">ФинГрам</span>
+            </a>
+            <div class="user-panel" id="userPanel">
+                <a href="login.html" class="btn btn--outline">Вход</a>
+                <a href="register.html" class="btn btn--primary">Регистрация</a>
+            </div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    
+    <div class="layout">
+        <nav class="vertical-menu" id="verticalMenu">
+            <ul class="vertical-menu__list">
+                <li><a href="index.html" class="vertical-menu__link">🏠 Главная</a></li>
+                <li><a href="requests.html" class="vertical-menu__link protected-link">📋 Мои курсы</a></li>
+                <li><a href="create-request.html" class="vertical-menu__link protected-link">➕ Записаться на курс</a></li>
+                <li><a href="login.html" class="vertical-menu__link">🔐 Вход</a></li>
+                <li><a href="register.html" class="vertical-menu__link active">📝 Регистрация</a></li>
+            </ul>
+        </nav>
+        
+        <main class="content">
+            <div class="page-header">
+                <h1 class="page-title">Регистрация</h1>
+                <p class="page-subtitle">Создайте аккаунт для доступа к курсам</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="glass-card">
+                    <form class="form" id="registerForm">
+                        <div id="formError" class="alert alert--error" style="display: none;"></div>
+                        
+                        <div class="form-group" id="loginGroup">
+                            <label for="login">Логин *</label>
+                            <input type="text" id="login" placeholder="Придумайте уникальный логин">
+                            <span class="error-message" id="loginError"></span>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group" id="passwordGroup">
+                                <label for="password">Пароль *</label>
+                                <input type="password" id="password" placeholder="Минимум 6 символов">
+                                <span class="error-message" id="passwordError"></span>
+                            </div>
+                            <div class="form-group" id="passwordConfirmGroup">
+                                <label for="password_confirm">Подтверждение *</label>
+                                <input type="password" id="password_confirm" placeholder="Повторите пароль">
+                                <span class="error-message" id="passwordConfirmError"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" id="fullNameGroup">
+                            <label for="full_name">ФИО *</label>
+                            <input type="text" id="full_name" placeholder="Иванов Иван Иванович">
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group" id="phoneGroup">
+                                <label for="phone">Телефон *</label>
+                                <input type="tel" id="phone" placeholder="+7 (900) 123-45-67">
+                                <span class="error-message" id="phoneError"></span>
+                            </div>
+                            <div class="form-group" id="emailGroup">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="example@mail.ru">
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary btn--block">Зарегистрироваться</button>
+                        </div>
+                        
+                        <p class="form-footer">
+                            Уже есть аккаунт? <a href="login.html">Войти</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__col">
+                <p>&copy; 2026 ФинГрам. Учебный проект.</p>
+                <p>МКОУ «Гимназия №4», г. Нальчик</p>
+            </div>
+            <div class="footer__col">
+                <p>Контакты: info@gimn4.ru</p>
+                <p>Телефон: +7 (8662) 00-00-00</p>
+            </div>
+            <div class="footer__col">
+                <a href="index.html">Главная</a>
+                <a href="requests.html">Мои курсы</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="js/canvas-bg.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

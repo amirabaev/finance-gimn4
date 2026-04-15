@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на курс — ФинГрам</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="custom-cursor"></div>
+    
+    <header class="header">
+        <div class="header__container">
+            <a href="index.html" class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" fill="url(#grad)" stroke="#4ade80" stroke-width="1.5"/>
+                    <path d="M14 20L19 25L27 16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#2E8B57"/>
+                            <stop offset="100%" stop-color="#1E6B3F"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo__text">ФинГрам</span>
+            </a>
+            <div class="user-panel" id="userPanel"></div>
+            <button class="mobile-menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    
+    <div class="layout">
+        <nav class="vertical-menu" id="verticalMenu">
+            <ul class="vertical-menu__list">
+                <li><a href="index.html" class="vertical-menu__link">🏠 Главная</a></li>
+                <li><a href="requests.html" class="vertical-menu__link">📋 Мои курсы</a></li>
+                <li><a href="create-request.html" class="vertical-menu__link active">➕ Записаться на курс</a></li>
+                <li><a href="login.html" class="vertical-menu__link">🔐 Вход</a></li>
+                <li><a href="register.html" class="vertical-menu__link">📝 Регистрация</a></li>
+            </ul>
+        </nav>
+        
+        <main class="content">
+            <div class="page-header">
+                <h1 class="page-title">Запись на курс</h1>
+                <p class="page-subtitle">Выберите интересующий вас курс</p>
+            </div>
+            
+            <div class="glass-card">
+                <form class="form" id="requestForm">
+                    <div id="formError" class="alert alert--error" style="display: none;"></div>
+                    
+                    <div class="form-group" id="addressGroup">
+                        <label for="address">Адрес *</label>
+                        <textarea id="address" rows="2" placeholder="Укажите ваш адрес"></textarea>
+                        <span class="error-message" id="addressError"></span>
+                    </div>
+                    
+                    <div class="form-group" id="contactGroup">
+                        <label for="contact_data">Контактные данные *</label>
+                        <input type="text" id="contact_data" placeholder="Телефон, email">
+                        <span class="error-message" id="contactError"></span>
+                    </div>
+                    
+                    <div class="form-group" id="dateGroup">
+                        <label for="desired_date">Желаемая дата и время *</label>
+                        <input type="datetime-local" id="desired_date">
+                        <span class="error-message" id="dateError"></span>
+                    </div>
+                    
+                    <div class="form-group" id="serviceGroup">
+                        <label>Выберите курс *</label>
+                        <div class="custom-select-wrapper">
+                            <select id="service_type" class="course-select">
+                                <option value="">-- Выберите курс --</option>
+                                <option value="consultation">📊 Личный бюджет и планирование</option>
+                                <option value="budget">💳 Кредиты: как брать и не переплачивать</option>
+                                <option value="credit">📈 Инвестиции для начинающих</option>
+                                <option value="other">💰 Налоги и налоговые вычеты</option>
+                                <option value="security">🛡️ Финансовая безопасность</option>
+                                <option value="banking">🏦 Банковские продукты</option>
+                            </select>
+                        </div>
+                        <span class="error-message" id="serviceError"></span>
+                    </div>
+                    
+                    <div class="form-group" id="paymentGroup">
+                        <label>Формат обучения *</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="payment_type" value="online"> 💻 Онлайн</label>
+                            <label><input type="radio" name="payment_type" value="offline"> 🏫 Очно</label>
+                        </div>
+                        <span class="error-message" id="paymentError"></span>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary">Записаться на курс</button>
+                        <a href="requests.html" class="btn btn--outline">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__col">
+                <p>&copy; 2026 ФинГрам. Учебный проект.</p>
+                <p>МКОУ «Гимназия №4», г. Нальчик</p>
+            </div>
+            <div class="footer__col">
+                <p>Контакты: info@gimn4.ru</p>
+                <p>Телефон: +7 (8662) 00-00-00</p>
+            </div>
+            <div class="footer__col">
+                <a href="index.html">Главная</a>
+                <a href="requests.html">Мои курсы</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="js/canvas-bg.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
